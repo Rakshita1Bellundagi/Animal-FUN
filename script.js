@@ -759,6 +759,7 @@ function triggerAnimalCard(animal) {
 
 function renderAnimalCards() {
   animalGridEl.innerHTML = "";
+  
   ANIMALS.forEach((animal) => {
     const card = document.createElement("article");
     card.className = "animal-card";
@@ -1107,18 +1108,18 @@ function startVipDanceParty(sourceName = "Exclusive Animals") {
     }
   });
 
-  // 3. Start Dancing for ALL 4 Exclusive Animals
+  // 3. Start Dancing for ALL 4 Exclusive Animals (Activate Cartoon Dancers!)
   const chaii = document.getElementById("card-chaii");
-  if (chaii) chaii.classList.add("dance-exclusive-chaii", "dancing");
+  if (chaii) chaii.classList.add("dance-exclusive-chaii", "dancing", "cartoon-mode");
 
   const chotii = document.getElementById("card-chotii");
-  if (chotii) chotii.classList.add("dance-exclusive-chotii", "dancing");
+  if (chotii) chotii.classList.add("dance-exclusive-chotii", "dancing", "cartoon-mode");
 
   const lavanya = document.getElementById("card-lavanya");
-  if (lavanya) lavanya.classList.add("dance-exclusive-lavanya", "dancing");
+  if (lavanya) lavanya.classList.add("dance-exclusive-lavanya", "dancing", "cartoon-mode");
 
   const riya = document.getElementById("card-riya");
-  if (riya) riya.classList.add("dance-exclusive-riya", "dancing");
+  if (riya) riya.classList.add("dance-exclusive-riya", "dancing", "cartoon-mode");
 
   // Also dance the main stage if present
   const danceStage = document.getElementById("dance-stage-card");
@@ -1156,16 +1157,28 @@ function stopVipDanceParty() {
 
   // Remove dance from exclusive animals
   const chaii = document.getElementById("card-chaii");
-  if (chaii) chaii.classList.remove("dance-exclusive-chaii", "dancing");
+  if (chaii) {
+    chaii.classList.remove("dance-exclusive-chaii", "dancing");
+    if (!manualCartoonMode) chaii.classList.remove("cartoon-mode");
+  }
 
   const chotii = document.getElementById("card-chotii");
-  if (chotii) chotii.classList.remove("dance-exclusive-chotii", "dancing");
+  if (chotii) {
+    chotii.classList.remove("dance-exclusive-chotii", "dancing");
+    if (!manualCartoonMode) chotii.classList.remove("cartoon-mode");
+  }
 
   const lavanya = document.getElementById("card-lavanya");
-  if (lavanya) lavanya.classList.remove("dance-exclusive-lavanya", "dancing");
+  if (lavanya) {
+    lavanya.classList.remove("dance-exclusive-lavanya", "dancing");
+    if (!manualCartoonMode) lavanya.classList.remove("cartoon-mode");
+  }
 
   const riya = document.getElementById("card-riya");
-  if (riya) riya.classList.remove("dance-exclusive-riya", "dancing");
+  if (riya) {
+    riya.classList.remove("dance-exclusive-riya", "dancing");
+    if (!manualCartoonMode) riya.classList.remove("cartoon-mode");
+  }
 
   const danceStage = document.getElementById("dance-stage-card");
   if (danceStage && !isDancing) danceStage.classList.remove("dancing");
@@ -1180,6 +1193,29 @@ const vipDanceStopBtn = document.getElementById("vip-dance-stop-btn");
 const vipDockMinimizeBtn = document.getElementById("vip-dock-minimize-btn");
 const vipDockCloseBtn = document.getElementById("vip-dock-close-btn");
 const vipDockStopAction = document.getElementById("vip-dock-stop-action");
+
+let manualCartoonMode = false;
+const cartoonToggleBtn = document.getElementById("cartoon-toggle-btn");
+if (cartoonToggleBtn) {
+  cartoonToggleBtn.addEventListener("click", () => {
+    manualCartoonMode = !manualCartoonMode;
+    ["chaii", "chotii", "lavanya", "riya"].forEach((id) => {
+      const card = document.getElementById(`card-${id}`);
+      if (card) {
+        card.classList.toggle("cartoon-mode", manualCartoonMode);
+      }
+    });
+    cartoonToggleBtn.textContent = manualCartoonMode
+      ? "📸 Switch to Photo View"
+      : "🎭 Switch to Cartoon Dancers View";
+    showFunnyPopup(
+      manualCartoonMode ? "🎭" : "📸",
+      manualCartoonMode
+        ? "CARTOON DANCERS ACTIVATED! Real faces on dancing cartoon bodies! 🕺✨"
+        : "Switched back to original photos."
+    );
+  });
+}
 
 if (vipDanceTriggerBtn) {
   vipDanceTriggerBtn.addEventListener("click", () => startVipDanceParty("VIP Dance Button"));
