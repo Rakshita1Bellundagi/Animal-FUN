@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIMAL PARTY 🐵🐯🐸 — Crazy Creators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-animals">
+        <span>🐵</span><span>🦁</span><span>🐸</span><span>🐯</span><span>🦆</span>
+      </div>
+      <h2 class="preloader-title">LOADING THE JUNGLE PARTY...</h2>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <p class="preloader-sub">Tuning the monkey drums &amp; waking up the lion...</p>
+    </div>
+  </div>
+
+  <!-- Animated Jungle Background Layer -->
+  <div class="jungle-bg" aria-hidden="true">
+    <div class="bg-gradient-orb orb-1"></div>
+    <div class="bg-gradient-orb orb-2"></div>
+    <div class="bg-gradient-orb orb-3"></div>
+    <div class="jungle-leaves">
+      <span class="leaf leaf-1">🌴</span>
+      <span class="leaf leaf-2">🌿</span>
+      <span class="leaf leaf-3">🍃</span>
+      <span class="leaf leaf-4">🌺</span>
+      <span class="leaf leaf-5">🌴</span>
+      <span class="leaf leaf-6">🌿</span>
+    </div>
+    <div id="floating-bubbles" class="floating-bubbles"></div>
+    <div id="floating-stars" class="floating-stars"></div>
+  </div>
+
+  <!-- Confetti & Chaos Overlay -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="chaos-emoji-layer" class="chaos-emoji-layer" aria-hidden="true"></div>
+  <div id="popup-container" class="popup-container" aria-live="polite"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-logo">🌴</span>
+      <div class="brand-text">
+        <span class="brand-name">ANIMAL PARTY</span>
+        <span class="brand-tag">Crazy Creators Edition</span>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#playground">Playground</a>
+      <a href="#chaos-zone">Chaos</a>
+      <a href="#dance-party">Dance</a>
+      <a href="#sound-quiz">Quiz</a>
+      <a href="#roulette">Roulette</a>
+      <a href="#personality">Scanner</a>
+      <a href="#exclusive-animals" class="nav-exclusive-link">⭐ Exclusive Animals</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="audio-controls" title="Master Audio Controls">
+        <button id="sound-toggle-btn" class="sound-toggle-btn" aria-label="Toggle Sound On/Off" title="Mute / Unmute Sound">
+          🔊
+        </button>
+        <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="85" aria-label="Master Volume" title="Volume" />
+        <button id="cancel-sounds-btn" class="cancel-sounds-btn" aria-label="Cancel All Sounds" title="Immediately stop all playing animal sounds">
+          🔇 CANCEL ALL SOUNDS
+        </button>
+      </div>
+      <div class="interaction-pill" title="Total Animal Interactions">
+        <span class="pill-pulse"></span>
+        <span>⚡ <strong id="nav-interaction-count">0</strong></span>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode" title="Switch Theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <!-- Atmospheric Animal Party Photo Backdrop -->
+      <div class="hero-animal-backdrop" aria-hidden="true">
+        <img src="assets/images/lion.jpg" alt="" class="backdrop-animal ba-lion" />
+        <img src="assets/images/horse.jpg" alt="" class="backdrop-animal ba-horse" />
+        <img src="assets/images/monkey.jpg" alt="" class="backdrop-animal ba-monkey" />
+        <img src="assets/images/tiger.jpg" alt="" class="backdrop-animal ba-tiger" />
+        <img src="assets/images/cow.jpg" alt="" class="backdrop-animal ba-cow" />
+        <img src="assets/images/dog.jpg" alt="" class="backdrop-animal ba-dog" />
+        <img src="assets/images/cat.jpg" alt="" class="backdrop-animal ba-cat" />
+        <img src="assets/images/elephant.jpg" alt="" class="backdrop-animal ba-elephant" />
+        <img src="assets/images/frog.jpg" alt="" class="backdrop-animal ba-frog" />
+        <img src="assets/images/duck.jpg" alt="" class="backdrop-animal ba-duck" />
+        <div class="hero-backdrop-vignette"></div>
+      </div>
+
+      <!-- Animated Hero Characters -->
+      <div class="hero-stage-elements" aria-hidden="true">
+        <div class="swinging-monkey">
+          <div class="vine"></div>
+          <div class="monkey-char">🐵</div>
+        </div>
+        <div class="bouncing-lion">🦁</div>
+        <div class="flying-bird bird-1">🦜</div>
+        <div class="flying-bird bird-2">🕊️</div>
+        <div class="hero-float-emoji e1">🐸</div>
+        <div class="hero-float-emoji e2">🐘</div>
+        <div class="hero-float-emoji e3">🐯</div>
+        <div class="hero-float-emoji e4">🦆</div>
+        <div class="hero-float-emoji e5">✨</div>
+        <div class="hero-float-emoji e6">🎉</div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">🎪 CRAZY CREATORS TECH FEST SPECIAL</div>
+        <h1 class="hero-title">WELCOME TO THE WILD SIDE!</h1>
+        <p class="hero-subtitle">"12 Animals. Unlimited Madness. One Crazy Party!"</p>
+        <p class="hero-description">
+          Click an animal, hear its sound, trigger crazy reactions, and enter the wildest animal party ever!
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#playground" class="btn btn-primary glow-btn">
+            <span>🐾</span> EXPLORE ANIMALS
+          </a>
+          <button id="hero-chaos-btn" class="btn btn-chaos glow-btn">
+            <span>🔥</span> START ANIMAL CHAOS
+          </button>
+          <button id="hero-random-btn" class="btn btn-secondary glow-btn">
+            <span>🔊</span> PLAY RANDOM SOUND
+          </button>
+        </div>
+
+        <div class="hero-counter-card">
+          <div class="counter-icon">🎊</div>
+          <div class="counter-info">
+            <span class="counter-label">LIVE PARTY INTERACTIONS</span>
+            <span id="hero-interaction-count" class="counter-value">0</span>
+          </div>
+          <div class="sound-wave hero-wave" id="hero-wave">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- 5 Jungle Bosses Interactive Dock -->
+        <div class="jungle-bosses-dock">
+          <div class="boss-dock-badge">🌴 5 JUNGLE BOSSES SITTING TOGETHER (CLICK US!) 🌴</div>
+          <div class="boss-dock-grid" id="boss-dock-grid">
+            <button type="button" class="boss-mini-card" data-animal="lion">
+              <span class="boss-role">👑 CEO</span>
+              <img src="assets/images/lion.jpg" alt="Lion" />
+              <span class="boss-name">🦁 Lion</span>
+            </button>
+            <button type="button" class="boss-mini-card" data-animal="monkey">
+              <span class="boss-role">🤪 Goofy</span>
+              <img src="assets/images/monkey.jpg" alt="Monkey" />
+              <span class="boss-name">🐵 Monkey</span>
+            </button>
+            <button type="button" class="boss-mini-card boss-center" data-animal="elephant">
+              <span class="boss-role">🎧 Center DJ</span>
+              <img src="assets/images/elephant.jpg" alt="Elephant" />
+              <span class="boss-name">🐘 Elephant</span>
+            </button>
+            <button type="button" class="boss-mini-card" data-animal="cat">
+              <span class="boss-role">💅 Diva</span>
+              <img src="assets/images/cat.jpg" alt="Cat" />
+              <span class="boss-name">🐱 Cat</span>
+            </button>
+            <button type="button" class="boss-mini-card" data-animal="dog">
+              <span class="boss-role">🐾 Hype</span>
+              <img src="assets/images/dog.jpg" alt="Dog" />
+              <span class="boss-name">🐶 Dog</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#playground" class="scroll-down" aria-label="Scroll to animals">
+        <span>Scroll to Party</span>
+        <span class="scroll-arrow">⬇️</span>
+      </a>
+    </section>
+
+    <!-- 3. ANIMAL SOUND PLAYGROUND -->
+    <section id="playground" class="section playground-section">
+      <div class="section-header">
+        <span class="section-pill">🔊 INTERACTIVE SOUNDBOARD</span>
+        <h2 class="section-title">ANIMAL SOUND PLAYGROUND</h2>
+        <p class="section-desc">
+          Tap any wild guest below to hear their signature sound, trigger hilarious reactions, and rack up party clicks!
+        </p>
+      </div>
+
+      <!-- Dance Party Banner (shown when dancing) -->
+      <div id="dance-banner" class="dance-banner hidden">
+        <span>🔥💃 THE JUNGLE IS ON FIRE! 🕺🔥</span>
+      </div>
+
+      <!-- Chaos Banner (shown when chaos active) -->
+      <div id="chaos-banner" class="chaos-banner hidden">
+        <span>⚡🚨 ANIMAL CHAOS ACTIVATED! <strong id="chaos-timer">8</strong>s 🚨⚡</span>
+      </div>
+
+      <div id="animal-grid" class="animal-grid">
+        <!-- 12 Animal Cards injected by script.js -->
+      </div>
+    </section>
+
+    <!-- 4. CRAZY ANIMAL CHAOS BUTTON -->
+    <section id="chaos-zone" class="section chaos-section">
+      <div class="chaos-box">
+        <div class="chaos-badge">⚠️ EXTREME PARTY HAZARD</div>
+        <h2 class="section-title">THE BIG RED CHAOS BUTTON</h2>
+        <p class="section-desc">
+          Warning: Pressing this button unleashes 8 seconds of pure jungle mayhem—shaking cards, spinning beasts, random roars, confetti explosions, and flying emojis!
+        </p>
+
+        <div class="chaos-controls">
+          <button id="activate-chaos-btn" class="mega-chaos-btn">
+            🔥 ACTIVATE ANIMAL CHAOS 🔥
+          </button>
+          <button id="stop-chaos-btn" class="btn btn-stop hidden">
+            🛑 STOP CHAOS
+          </button>
+        </div>
+        <p id="chaos-status-text" class="chaos-status-text">Status: Jungle is suspiciously calm...</p>
+      </div>
+    </section>
+
+    <!-- 5. ANIMAL DANCE PARTY -->
+    <section id="dance-party" class="section dance-section">
+      <div class="section-header">
+        <span class="section-pill">🪩 JUNGLE DISCO FLOOR</span>
+        <h2 class="section-title">ANIMAL DANCE PARTY</h2>
+        <p class="section-desc">
+          Turn the soundboard into a full-blown tropical nightclub! Every single animal busts out its own unique CSS dance move!
+        </p>
+      </div>
+
+      <div class="dance-stage-card" id="dance-stage-card">
+        <div class="disco-lights" aria-hidden="true">
+          <div class="spotlight s1"></div>
+          <div class="spotlight s2"></div>
+          <div class="spotlight s3"></div>
+        </div>
+
+        <div class="dance-dancers-preview" id="dance-dancers-preview">
+          <span>🦁</span><span>🐵</span><span>🐘</span><span>🐶</span>
+          <span>🐱</span><span>🐮</span><span>🐸</span><span>🦆</span>
+          <span>🐓</span><span>🐴</span><span>🐑</span><span>🐯</span>
+        </div>
+
+        <h3 id="dance-headline" class="dance-headline">Ready to drop the jungle beat?</h3>
+
+        <div class="dance-controls">
+          <button id="start-dance-btn" class="btn btn-dance glow-btn">
+            💃 MAKE ANIMALS DANCE
+          </button>
+          <button id="stop-dance-btn" class="btn btn-stop hidden">
+            ⏹️ STOP DANCING
+          </button>
+          <label class="dance-sfx-toggle">
+            <input type="checkbox" id="dance-sfx-checkbox" checked />
+            <span>🔊 Real Animal Party SFX</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GUESS THE ANIMAL SOUND GAME -->
+    <section id="sound-quiz" class="section quiz-section">
+      <div class="section-header">
+        <span class="section-pill">🎮 MINI-GAME CHALLENGE</span>
+        <h2 class="section-title">GUESS THE ANIMAL SOUND</h2>
+        <p class="section-desc">
+          Think you know your jungle VIPs? Listen closely and pick the right animal before the 15-second timer hits zero!
+        </p>
+      </div>
+
+      <div class="quiz-container" id="quiz-container">
+        <!-- Start Screen -->
+        <div id="quiz-start-screen" class="quiz-screen">
+          <div class="quiz-hero-emoji">🎧🦁❓</div>
+          <h3>6 Rounds • 15s Timer • Ultimate Bragging Rights</h3>
+          <p>Turn up your volume and test your wild-ears IQ!</p>
+          <button id="start-quiz-btn" class="btn btn-primary glow-btn">
+            🚀 START GAME
+          </button>
+        </div>
+
+        <!-- Active Question Screen -->
+        <div id="quiz-play-screen" class="quiz-screen hidden">
+          <div class="quiz-hud">
+            <div class="quiz-progress-text">
+              Question <strong id="quiz-current-num">1</strong> of <strong id="quiz-total-num">6</strong>
+            </div>
+            <div class="quiz-timer-pill" id="quiz-timer-pill">
+              ⏱️ <strong id="quiz-timer">15</strong>s
+            </div>
+            <div class="quiz-score-pill">
+              🏆 Score: <strong id="quiz-score">0</strong>
+            </div>
+          </div>
+
+          <div class="quiz-progress-bar">
+            <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+          </div>
+
+          <div class="quiz-sound-box">
+            <button id="quiz-replay-btn" class="btn btn-secondary glow-btn">
+              🔊 REPLAY MYSTERY SOUND
+            </button>
+            <div class="sound-wave quiz-wave active" id="quiz-wave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div id="quiz-options" class="quiz-options">
+            <!-- 4 option buttons injected by JS -->
+          </div>
+
+          <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="quiz-result-screen" class="quiz-screen hidden">
+          <div id="quiz-result-emoji" class="quiz-hero-emoji">🏆</div>
+          <h3 id="quiz-result-title">PARTY LEGEND!</h3>
+          <p class="quiz-final-score">
+            You scored <strong id="quiz-final-score">0</strong> / <span id="quiz-final-total">6</span>
+          </p>
+          <p id="quiz-result-message" class="quiz-result-message"></p>
+          <button id="restart-quiz-btn" class="btn btn-primary glow-btn">
+            🔄 PLAY AGAIN
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CRAZY ANIMAL ROULETTE -->
+    <section id="roulette" class="section roulette-section">
+      <div class="section-header">
+        <span class="section-pill">🎡 WHEEL OF WILDNESS</span>
+        <h2 class="section-title">CRAZY ANIMAL ROULETTE</h2>
+        <p class="section-desc">
+          Can't decide which animal to vibe with? Spin the 12-animal party wheel and let fate choose your wild destiny!
+        </p>
+      </div>
+
+      <div class="roulette-layout">
+        <div class="wheel-wrapper">
+          <div class="wheel-pointer" aria-hidden="true">🔻</div>
+          <canvas id="roulette-canvas" width="420" height="420"></canvas>
+          <button id="spin-wheel-btn" class="wheel-center-btn">SPIN!</button>
+        </div>
+
+        <div class="roulette-result-panel" id="roulette-result-panel">
+          <div id="roulette-idle" class="roulette-idle">
+            <div class="idle-icon">🎯</div>
+            <h3>SPIN THE WHEEL!</h3>
+            <p>All 12 party animals are waiting. Click <strong>SPIN!</strong> to see who takes the spotlight.</p>
+            <button id="spin-trigger-btn" class="btn btn-primary glow-btn">
+              🎡 SPIN THE WHEEL
+            </button>
+          </div>
+
+          <div id="roulette-winner" class="roulette-winner hidden">
+            <span class="winner-badge">🎉 WHEEL CHOSE YOU!</span>
+            <img id="roulette-winner-img" src="" alt="Selected Animal" class="winner-photo" />
+            <h3 id="roulette-winner-name" class="winner-name"></h3>
+            <p id="roulette-winner-desc" class="winner-desc"></p>
+            <div class="winner-actions">
+              <button id="roulette-sound-btn" class="btn btn-secondary">🔊 HEAR AGAIN</button>
+              <button id="spin-again-btn" class="btn btn-primary glow-btn">🔄 SPIN AGAIN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ANIMAL PERSONALITY TEST -->
+    <section id="personality" class="section personality-section">
+      <div class="section-header">
+        <span class="section-pill">🧬 WILD DNA SCANNER</span>
+        <h2 class="section-title">ANIMAL PERSONALITY SCANNER</h2>
+        <p class="section-desc">
+          Answer 4 ridiculous party questions and let our totally-scientific Jungle AI scan which party animal you truly are!
+        </p>
+      </div>
+
+      <div class="scanner-card">
+        <!-- Intro / Questions -->
+        <div id="scanner-quiz-view">
+          <div class="scanner-name-row">
+            <label for="scanner-user-name">Your Party Name (Optional):</label>
+            <input type="text" id="scanner-user-name" placeholder="e.g. DJ Banana" maxlength="24" />
+          </div>
+
+          <div id="scanner-questions" class="scanner-questions">
+            <!-- Questions injected by JS -->
+          </div>
+
+          <div class="scanner-submit-wrap">
+            <button id="run-scanner-btn" class="btn btn-chaos glow-btn">
+              🧬 SCAN MY WILD PERSONALITY
+            </button>
+          </div>
+        </div>
+
+        <!-- Scanning Animation -->
+        <div id="scanner-loading-view" class="scanner-loading hidden">
+          <div class="scanner-radar">
+            <div class="radar-beam"></div>
+            <span class="radar-emoji" id="radar-emoji">🐵</span>
+          </div>
+          <h3>SCANNING YOUR WILD DNA...</h3>
+          <p id="scanner-status-msg">Analyzing snack-stealing tendencies...</p>
+          <div class="preloader-bar"><div id="scanner-progress" class="scanner-progress"></div></div>
+        </div>
+
+        <!-- Result View -->
+        <div id="scanner-result-view" class="scanner-result hidden">
+          <div class="result-stamp">OFFICIALLY CERTIFIED</div>
+          <div class="result-grid">
+            <img id="scanner-result-img" src="" alt="Your Spirit Animal" class="scanner-result-img" />
+            <div class="scanner-result-info">
+              <p class="scanner-greet" id="scanner-greet"></p>
+              <h3 id="scanner-animal-title"></h3>
+              <p id="scanner-trait-badge" class="trait-badge"></p>
+              <p id="scanner-result-desc" class="scanner-result-desc"></p>
+              <div class="scanner-stats" id="scanner-stats"></div>
+              <div class="scanner-actions">
+                <button id="scanner-play-sound" class="btn btn-secondary">🔊 ROAR MY VIBE</button>
+                <button id="scanner-retake-btn" class="btn btn-primary glow-btn">🔁 SCAN AGAIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EXCLUSIVE ANIMALS SECTION -->
+    <section id="exclusive-animals" class="section exclusive-section">
+      <div class="section-header">
+        <span class="section-pill">⭐ VIP EXCLUSIVE ROSTER</span>
+        <h2 class="section-title">EXCLUSIVE ANIMALS (For Fun)</h2>
+        <p class="section-desc">
+          Special VIP legends who unlocked secret backstage passes to the Jungle Party!
+        </p>
+      </div>
+
+      <div class="exclusive-grid">
+        <article class="animal-card exclusive-card" id="card-chaii" tabindex="0">
+          <div class="card-media">
+            <img class="card-photo exclusive-photo" src="assets/images/chaii.jpg" alt="CHAII ☕" />
+            <div class="card-photo-overlay"></div>
+            <span class="card-emoji-badge" title="Panda Spirit">🐼</span>
+            <span class="card-click-badge" id="count-chaii">0 clicks</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">CHAII ☕</h3>
+              <div class="sound-wave exclusive-dots" id="wave-chaii" aria-label="5 glowing personality dots">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Runs on chai, survives on snacks, and treats every small problem like a national emergency. CEO of Chai Breaks! ☕😂
+            </p>
+            <div class="exclusive-card-actions">
+              <button type="button" id="chaii-play-btn" class="card-play-btn">🔊 Play Voice</button>
+              <button type="button" id="chaii-cancel-btn" class="card-cancel-btn">🔇 Cancel Voice</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="animal-card exclusive-card" id="card-chotii" tabindex="0">
+          <div class="card-media">
+            <img class="card-photo exclusive-photo" src="assets/images/chotii.png" alt="CHUMAN" />
+            <div class="card-photo-overlay"></div>
+            <span class="card-emoji-badge" title="Mischievous Cat">😼</span>
+            <span class="card-click-badge" id="count-chotii">0 clicks</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">CHUMAN 🐱</h3>
+              <div class="sound-wave exclusive-dots" id="wave-chotii" aria-label="5 glowing personality dots">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Small in size, queen in attitude! Sleeps all day, ignores everyone, and expects royal treatment. 😹👑
+            </p>
+            <div class="exclusive-card-actions">
+              <button type="button" id="chotii-play-btn" class="card-play-btn">🔊 Play Chuman Sound</button>
+              <button type="button" id="chotii-cancel-btn" class="card-cancel-btn">🔇 Cancel Voice</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="animal-card exclusive-card" id="card-lavanya" tabindex="0">
+          <div class="card-media">
+            <img class="card-photo exclusive-photo" src="assets/images/lavanya.png" alt="LAVANYA" />
+            <div class="card-photo-overlay"></div>
+            <span class="card-emoji-badge" title="Chimpanzee Spirit">🐒</span>
+            <span class="card-click-badge" id="count-lavanya">0 clicks</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">LAVANYA 🐒</h3>
+              <div class="sound-wave exclusive-dots" id="wave-lavanya" aria-label="5 glowing personality dots">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Full-time troublemaker, part-time genius! Never misses a chance to create chaos and laugh at everyone. 😂🐒
+            </p>
+            <div class="exclusive-card-actions">
+              <button type="button" id="lavanya-play-btn" class="card-play-btn">🔊 Play Lavanya Sound</button>
+              <button type="button" id="lavanya-cancel-btn" class="card-cancel-btn">🔇 Cancel Voice</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="animal-card exclusive-card" id="card-riya" tabindex="0">
+          <div class="card-media">
+            <img class="card-photo exclusive-photo" src="assets/images/riya.jpg" alt="RIYA" />
+            <div class="card-photo-overlay"></div>
+            <span class="card-emoji-badge" title="Loyal Pup Spirit">🐶</span>
+            <span class="card-click-badge" id="count-riya">0 clicks</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <h3 class="card-title">RIYA 🐶</h3>
+              <div class="sound-wave exclusive-dots" id="wave-riya" aria-label="5 glowing personality dots">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Pure wholesome puppy energy! Always smiling, super loyal bestie, and 100% ready to hype up the party! 🐾✨
+            </p>
+            <div class="exclusive-card-actions">
+              <button type="button" id="riya-play-btn" class="card-play-btn">🔊 Play Voice</button>
+              <button type="button" id="riya-cancel-btn" class="card-cancel-btn">🔇 Cancel Voice</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🐵🐯🐸 ANIMAL PARTY WEBSITE</div>
+      <p>Built for <strong>Crazy Creators – Where Bad Ideas Become Great Websites!</strong></p>
+      <p class="footer-tech">100% Pure HTML5 • CSS3 Keyframes • Vanilla JavaScript + Authentic Animal Audio</p>
+
+      <details class="credits-details">
+        <summary>🎧 Audio Source Credits (12 Genuine Wikimedia Commons Recordings)</summary>
+        <div id="audio-credits-grid" class="credits-grid"></div>
+      </details>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

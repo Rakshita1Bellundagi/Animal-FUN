@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: animal-party
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
