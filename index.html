@@ -460,6 +460,20 @@
         <p class="section-desc">
           Special VIP legends who unlocked secret backstage passes to the Jungle Party!
         </p>
+
+        <div class="vip-dance-action-box">
+          <button id="vip-dance-trigger-btn" class="vip-dance-btn" aria-label="Start All Animals VIP Dance Party">
+            💃 START ALL ANIMALS DANCE PARTY 🎵
+            <span class="vip-dance-subtitle">Song: Patli Kamariya Mori (Cute Cats Dance Edition) 🐱✨</span>
+          </button>
+          <button id="vip-dance-stop-btn" class="vip-dance-stop-btn hidden" aria-label="Stop VIP Dance Party">
+            🛑 STOP DANCE PARTY
+          </button>
+          <div id="vip-dance-badge" class="vip-dance-badge hidden">
+            <span class="dj-pulse-dot"></span>
+            <span id="vip-dance-status-text">🔥 ALL 16 ANIMALS ARE DANCING TO PATLI KAMARIYA MORI! 🔥</span>
+          </div>
+        </div>
       </div>
 
       <div class="exclusive-grid">
@@ -575,6 +589,33 @@
     </div>
   </footer>
 
+  <!-- Floating VIP YouTube Dance Party Player -->
+  <div id="vip-dance-player-dock" class="vip-dance-dock hidden" role="region" aria-label="VIP Dance Music Player">
+    <div class="vip-dock-header">
+      <div class="vip-dock-title">
+        <span class="vip-dock-icon">🐱💃</span>
+        <div class="vip-dock-text">
+          <strong>Patli Kamariya Mori</strong>
+          <small>Cute Cats Dance Video 🎵</small>
+        </div>
+      </div>
+      <div class="vip-dock-actions">
+        <button id="vip-dock-minimize-btn" class="vip-dock-btn" title="Minimize / Expand Player">🗕</button>
+        <button id="vip-dock-close-btn" class="vip-dock-btn vip-dock-close" title="Stop Dance & Close Player">✖</button>
+      </div>
+    </div>
+    <div class="vip-dock-body" id="vip-dock-body">
+      <div id="youtube-dance-container" class="youtube-dance-container">
+        <div id="yt-dance-player"></div>
+      </div>
+      <div class="vip-dock-footer">
+        <span class="vip-vibing-tag">✨ All 16 Animals Vibing! ✨</span>
+        <button id="vip-dock-stop-action" class="vip-dock-stop-btn">🛑 Stop Dance</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="script.js"></script>
 </body>
 </html>

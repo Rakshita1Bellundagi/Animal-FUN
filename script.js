@@ -554,6 +554,9 @@ volumeSlider.addEventListener("input", (e) => {
 function cancelAllSounds() {
   soundEngine.stopAll();
   soundEngine.stopDanceBeat();
+  if (typeof stopVipDanceParty === "function") {
+    stopVipDanceParty();
+  }
   const danceSfxCheckbox = document.getElementById("dance-sfx-checkbox");
   if (danceSfxCheckbox && danceSfxCheckbox.checked) {
     danceSfxCheckbox.checked = false;
@@ -829,6 +832,7 @@ function triggerChaiiCard() {
   incrementInteraction();
   soundEngine.playAnimal("chaii");
   showFunnyPopup("🐼", "CHAII (Panda): \"Chai Break & Panda Hugs Activated! ☕🐼\"");
+  startVipDanceParty("Chaii ☕");
 }
 
 if (chaiiCard) {
@@ -872,6 +876,7 @@ function triggerChotiiCard() {
   incrementInteraction();
   soundEngine.playAnimal("chotii");
   showFunnyPopup("😼", "CHUMAN: \"Royal Cat Mode Activated! Bring treats!\"");
+  startVipDanceParty("Chuman 🐱");
 }
 
 if (chotiiCard) {
@@ -915,6 +920,7 @@ function triggerLavanyaCard() {
   incrementInteraction();
   soundEngine.playAnimal("lavanya");
   showFunnyPopup("🐒", "LAVANYA: \"Chaos & Giggles Mode Activated!\"");
+  startVipDanceParty("Lavanya 🐒");
 }
 
 if (lavanyaCard) {
@@ -958,6 +964,7 @@ function triggerRiyaCard() {
   incrementInteraction();
   soundEngine.playAnimal("riya");
   showFunnyPopup("🐶", "RIYA: \"Happy Puppy Energy Mode Activated! 🐾\"");
+  startVipDanceParty("Riya 🐶");
 }
 
 if (riyaCard) {
@@ -985,6 +992,211 @@ if (riyaCancelBtn) {
     e.stopPropagation();
     soundEngine.stopAll();
     showFunnyPopup("🔇", "Riya's voice cancelled!");
+  });
+}
+
+// =========================================================
+// 3B. EXCLUSIVE VIP DANCE PARTY — "PATLI KAMARIYA MORI"
+// https://youtu.be/o5vBCsINPTs (Cute Cats Dance Edition)
+// =========================================================
+let isVipDancing = false;
+let ytDancePlayer = null;
+let ytDanceReady = false;
+
+// YouTube IFrame API Callback
+window.onYouTubeIframeAPIReady = function () {
+  initYouTubeDancePlayer();
+};
+
+function initYouTubeDancePlayer() {
+  if (ytDancePlayer || typeof YT === "undefined" || !YT.Player) return;
+  try {
+    ytDancePlayer = new YT.Player("yt-dance-player", {
+      height: "100%",
+      width: "100%",
+      videoId: "o5vBCsINPTs",
+      playerVars: {
+        autoplay: 0,
+        controls: 1,
+        modestbranding: 1,
+        rel: 0,
+        loop: 1,
+        playlist: "o5vBCsINPTs",
+        playsinline: 1,
+      },
+      events: {
+        onReady: (event) => {
+          ytDanceReady = true;
+          if (isVipDancing) {
+            playYouTubeSong();
+          }
+        },
+      },
+    });
+  } catch (err) {
+    console.warn("YouTube player initialization failed, fallback iframe will be used:", err);
+  }
+}
+
+// Fallback if window.YT is already loaded
+if (typeof YT !== "undefined" && YT.Player) {
+  initYouTubeDancePlayer();
+}
+
+function playYouTubeSong() {
+  const container = document.getElementById("youtube-dance-container");
+  if (ytDancePlayer && ytDanceReady && typeof ytDancePlayer.playVideo === "function") {
+    try {
+      ytDancePlayer.unMute();
+      ytDancePlayer.setVolume(Math.round(soundEngine.volume * 100));
+      ytDancePlayer.playVideo();
+      return;
+    } catch (e) {
+      console.warn("ytDancePlayer.playVideo failed, using fallback iframe:", e);
+    }
+  }
+
+  // Fallback: Inject responsive autoplay iframe
+  if (container) {
+    container.innerHTML = `<iframe id="fallback-yt-iframe" style="width:100%;height:100%;border:none;border-radius:10px;" src="https://www.youtube.com/embed/o5vBCsINPTs?autoplay=1&enablejsapi=1&loop=1&playlist=o5vBCsINPTs" title="Patli Kamariya Mori Cute Cats Dance" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  }
+}
+
+function pauseYouTubeSong() {
+  if (ytDancePlayer && typeof ytDancePlayer.pauseVideo === "function") {
+    try {
+      ytDancePlayer.pauseVideo();
+    } catch (e) {}
+  }
+  const fallbackIframe = document.getElementById("fallback-yt-iframe");
+  if (fallbackIframe) {
+    try {
+      fallbackIframe.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+    } catch (e) {}
+    fallbackIframe.src = "about:blank";
+  }
+}
+
+function startVipDanceParty(sourceName = "Exclusive Animals") {
+  if (isVipDancing) {
+    launchConfetti(45);
+    showFunnyPopup("😻", `🎉 Dance Party already buzzing! ${sourceName} keeps the beat rolling! 🔥`);
+    return;
+  }
+  isVipDancing = true;
+
+  // 1. Update UI Elements
+  const vipBtn = document.getElementById("vip-dance-trigger-btn");
+  const stopBtn = document.getElementById("vip-dance-stop-btn");
+  const statusBadge = document.getElementById("vip-dance-badge");
+  const dock = document.getElementById("vip-dance-player-dock");
+
+  if (vipBtn) vipBtn.classList.add("hidden");
+  if (stopBtn) stopBtn.classList.remove("hidden");
+  if (statusBadge) statusBadge.classList.remove("hidden");
+  if (dock) {
+    dock.classList.remove("hidden");
+    dock.classList.remove("minimized");
+  }
+
+  // 2. Start Dancing for ALL 12 Playground Animals
+  ANIMALS.forEach((animal) => {
+    const card = document.getElementById(`card-${animal.id}`);
+    if (card) {
+      card.classList.add(animal.danceClass, "vip-dancing-glow");
+    }
+  });
+
+  // 3. Start Dancing for ALL 4 Exclusive Animals
+  const chaii = document.getElementById("card-chaii");
+  if (chaii) chaii.classList.add("dance-exclusive-chaii", "dancing");
+
+  const chotii = document.getElementById("card-chotii");
+  if (chotii) chotii.classList.add("dance-exclusive-chotii", "dancing");
+
+  const lavanya = document.getElementById("card-lavanya");
+  if (lavanya) lavanya.classList.add("dance-exclusive-lavanya", "dancing");
+
+  const riya = document.getElementById("card-riya");
+  if (riya) riya.classList.add("dance-exclusive-riya", "dancing");
+
+  // Also dance the main stage if present
+  const danceStage = document.getElementById("dance-stage-card");
+  if (danceStage) danceStage.classList.add("dancing");
+
+  // 4. Start the Music (Patli Kamariya Mori)
+  playYouTubeSong();
+
+  // 5. FX: Confetti & Funny Announcement
+  launchConfetti(90);
+  showFunnyPopup("😻💃", "🔥 ALL ANIMALS ARE DANCING TO PATLI KAMARIYA MORI! 🐱🔥");
+}
+
+function stopVipDanceParty() {
+  if (!isVipDancing) return;
+  isVipDancing = false;
+
+  const vipBtn = document.getElementById("vip-dance-trigger-btn");
+  const stopBtn = document.getElementById("vip-dance-stop-btn");
+  const statusBadge = document.getElementById("vip-dance-badge");
+  const dock = document.getElementById("vip-dance-player-dock");
+
+  if (vipBtn) vipBtn.classList.remove("hidden");
+  if (stopBtn) stopBtn.classList.add("hidden");
+  if (statusBadge) statusBadge.classList.add("hidden");
+  if (dock) dock.classList.add("hidden");
+
+  // Remove dance from 12 playground animals
+  ANIMALS.forEach((animal) => {
+    const card = document.getElementById(`card-${animal.id}`);
+    if (card) {
+      card.classList.remove(animal.danceClass, "vip-dancing-glow");
+    }
+  });
+
+  // Remove dance from exclusive animals
+  const chaii = document.getElementById("card-chaii");
+  if (chaii) chaii.classList.remove("dance-exclusive-chaii", "dancing");
+
+  const chotii = document.getElementById("card-chotii");
+  if (chotii) chotii.classList.remove("dance-exclusive-chotii", "dancing");
+
+  const lavanya = document.getElementById("card-lavanya");
+  if (lavanya) lavanya.classList.remove("dance-exclusive-lavanya", "dancing");
+
+  const riya = document.getElementById("card-riya");
+  if (riya) riya.classList.remove("dance-exclusive-riya", "dancing");
+
+  const danceStage = document.getElementById("dance-stage-card");
+  if (danceStage && !isDancing) danceStage.classList.remove("dancing");
+
+  pauseYouTubeSong();
+  showFunnyPopup("🛑", "VIP Dance Party stopped! The animals are taking a quick water break. 💧");
+}
+
+// Attach VIP Dance Event Listeners
+const vipDanceTriggerBtn = document.getElementById("vip-dance-trigger-btn");
+const vipDanceStopBtn = document.getElementById("vip-dance-stop-btn");
+const vipDockMinimizeBtn = document.getElementById("vip-dock-minimize-btn");
+const vipDockCloseBtn = document.getElementById("vip-dock-close-btn");
+const vipDockStopAction = document.getElementById("vip-dock-stop-action");
+
+if (vipDanceTriggerBtn) {
+  vipDanceTriggerBtn.addEventListener("click", () => startVipDanceParty("VIP Dance Button"));
+}
+if (vipDanceStopBtn) {
+  vipDanceStopBtn.addEventListener("click", stopVipDanceParty);
+}
+if (vipDockCloseBtn) {
+  vipDockCloseBtn.addEventListener("click", stopVipDanceParty);
+}
+if (vipDockStopAction) {
+  vipDockStopAction.addEventListener("click", stopVipDanceParty);
+}
+if (vipDockMinimizeBtn) {
+  vipDockMinimizeBtn.addEventListener("click", () => {
+    const dock = document.getElementById("vip-dance-player-dock");
+    if (dock) dock.classList.toggle("minimized");
   });
 }
 
